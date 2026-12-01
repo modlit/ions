@@ -1,0 +1,4 @@
+# getrandom has no backend for wasm32-unknown-unknown. The wrapper seeds every RNG explicitly, so a
+# custom backend that always fails (src/getrandom_stub.rs) is enough.
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="custom"']

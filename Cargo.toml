@@ -1,0 +1,30 @@
+[package]
+name = "ions-web"
+version = "0.1.0"
+edition = "2024"
+repository = "https://github.com/modlit/ions"
+license = "GPL-3.0-or-later"
+description = "RustBCA (unmodified, pinned) driven from a browser page: sputtering, reflection and implant profiles"
+
+[lib]
+name = "ions"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+RustBCA = { git = "https://github.com/lcpp-org/RustBCA", rev = "51bee889956147e3287491d0c68957967235a33c", default-features = false }
+rand = { version = "0.10.2", features = ["chacha"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom04 = { package = "getrandom", version = "0.4" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.test]
+opt-level = 3
+
+[dev-dependencies]
+serde_json = "1"
