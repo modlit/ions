@@ -1,4 +1,8 @@
 # getrandom has no backend for wasm32-unknown-unknown. The wrapper seeds every RNG explicitly, so a
 # custom backend that always fails (src/getrandom_stub.rs) is enough.
+#
+# RustBCA declares itself a cdylib as well as a lib, so cargo also links a RustBCA.wasm that nothing
+# uses, and that one has no getrandom hook. rustc used to pass --allow-undefined to the wasm linker;
+# newer releases don't, so pass it here. ions.wasm defines the hook itself and imports nothing new.
 [target.wasm32-unknown-unknown]
-rustflags = ['--cfg', 'getrandom_backend="custom"']
+rustflags = ['--cfg', 'getrandom_backend="custom"', '-C', 'link-arg=--allow-undefined']
